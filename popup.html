@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reading Time Budget</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Reading Budget</h1>
+        <p class="subtitle" id="weekLabel">This week</p>
+      </div>
+      <label class="toggle" title="Show read time when hovering links">
+        <input type="checkbox" id="hoverToggle" />
+        <span>Link previews</span>
+      </label>
+    </header>
+
+    <section class="card">
+      <div class="stats-row">
+        <div>
+          <span class="big-num" id="spentText">0m</span>
+          <span class="muted">spent</span>
+        </div>
+        <div class="right-align">
+          <span class="remaining-text" id="remainingText">120m left</span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <form class="budget-form" id="budgetForm">
+        <label for="budgetInput">Weekly budget (mins):</label>
+        <div class="input-group">
+          <input type="number" id="budgetInput" min="5" max="10080" step="5" required />
+          <button type="submit" id="saveBudgetBtn">Save</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-header">
+        <h2>Top sites this week</h2>
+        <button type="button" class="text-btn" id="resetBtn">Reset week</button>
+      </div>
+      <ul class="site-list" id="siteList">
+        <li class="empty">No reading time tracked yet this week.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
